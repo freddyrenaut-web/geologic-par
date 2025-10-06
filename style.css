@@ -1,0 +1,186 @@
+/* =====================
+   1) ESTILOS GLOBALES
+   ===================== */
+:root{
+  --bg: #0f172a;         /* slate-900 */
+  --card: #111827;       /* gray-900 */
+  --muted: #cbd5e1;      /* slate-300 */
+  --text: #f8fafc;       /* slate-50 */
+  --brand: #22d3ee;      /* cyan-400 */
+  --brand-2: #a78bfa;    /* violet-400 */
+  --accent: #34d399;     /* emerald-400 */
+  --danger: #fb7185;     /* rose-400 */
+  --shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, Helvetica, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  background: radial-gradient(1200px 800px at 80% -20%, rgba(34,211,238,.15), transparent 70%),
+              radial-gradient(900px 700px at 10% -10%, rgba(167,139,250,.18), transparent 60%),
+              var(--bg);
+  color:var(--text);
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1200px, 92%); margin-inline:auto}
+.section{padding:64px 0}
+.section h2{font-size:clamp(1.4rem, 2vw + 1rem, 2rem); margin:0 0 20px}
+.muted{color:var(--muted)}
+
+/* =====================
+   2) HEADER + NAV
+   ===================== */
+header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(1.2) blur(8px);
+  background:linear-gradient(to right, rgba(17, 39, 23, 0.719), rgba(45, 138, 51, 0.719));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{display:flex; align-items:center; justify-content:space-between; padding:18px 0}
+.brand{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:.2px}
+.brand .dot{width:10px;height:10px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
+.nav ul{display:flex; gap:14px; list-style:none; padding:0; margin:0}
+.nav a{padding:8px 10px; border-radius:10px; font-size:.95rem; color:var(--muted)}
+.nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+.nav a.active{background:linear-gradient(135deg, rgba(34,211,238,.15), rgba(167,139,250,.12)); color:var(--text); border:1px solid rgba(255,255,255,.08)}
+
+/* Burger (móvil) */
+.burger{display:none; background:transparent; border:1px solid rgba(255,255,255,.12); color:var(--text); padding:8px 10px; border-radius:10px}
+@media (max-width: 840px){
+  .burger{display:inline-flex; align-items:center; gap:8px}
+  .nav ul{position:absolute; left:0; right:0; top:64px; padding:16px; flex-direction:column; background:linear-gradient(to bottom, rgba(17,24,39,.98), rgba(15,23,42,.98)); border-bottom:1px solid rgba(255,255,255,.06); display:none}
+  .nav ul.open{display:flex}
+}
+
+/* =====================
+   3) HERO / INTRO
+   ===================== */
+.hero{display:grid; grid-template-columns:1.2fr .8fr; gap:28px; align-items:center; padding:48px 0}
+.pill{display:inline-flex; align-items:center; gap:8px; font-size:.9rem; color:var(--bg); background:linear-gradient(135deg, var(--brand), var(--brand-2)); padding:6px 10px; border-radius:999px; box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(1.8rem, 2.5vw + 1.2rem, 3rem); margin:10px 0 8px; line-height:1.08}
+.hero p{color:var(--muted)}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:18px; padding:18px; box-shadow:var(--shadow)
+}
+@media (max-width: 920px){.hero{grid-template-columns:1fr}}
+
+.kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-size:.9rem; border:1px solid rgba(255,255,255,.2); padding:.15rem .4rem; border-radius:8px}
+
+/* =====================
+   4) GRELHAS / CARDS
+   ===================== */
+.grid{display:grid; gap:16px}
+.grid.videos{grid-template-columns:repeat(auto-fill, minmax(260px,1fr))}
+.grid.audios{grid-template-columns:repeat(auto-fill, minmax(260px,1fr))}
+.grid.images{grid-template-columns:repeat(auto-fill, minmax(160px,1fr))}
+
+figure{margin:0}
+.thumb{border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,.08); background:#0b1224}
+.thumb img{width:100%; height:180px; object-fit:cover}
+.thumb video{width:100%; height:180px; object-fit:cover; display:block; background:#000}
+.thumb .pad{padding:12px}
+.caption{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.caption h3{font-size:1rem; margin:0}
+.badge{font-size:.8rem; padding:4px 8px; border-radius:999px; border:1px solid rgba(255,255,255,.12); color:var(--muted)}
+
+/* =====================
+   5) MAPA
+   ===================== */
+.map-wrap{display:grid; grid-template-columns: 1fr; gap:12px}
+.map-inputs{display:flex; flex-wrap:wrap; gap:10px}
+.input, .btn{background:rgba(255,255,255,.04); color:var(--text); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:10px 12px}
+.btn{cursor:pointer}
+iframe.map{width:100%; height:420px; border:0; border-radius:16px}
+
+/* =====================
+   6) GALERÍA DE IMÁGENES + MODAL
+   ===================== */
+
+
+/* =====================
+   7) UTILIDADES
+   ===================== */
+
+/* Compensa header sticky para los anclajes */
+section{scroll-margin-top:80px}
+
+/* Motion reduce */
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+
+/* Estilos del Contenedor (opcional, centra el formulario) */
+.formulario-contenedor {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Para que ocupe toda la altura de la vista */
+    max-width: 500px;
+  min-width: 500px; 
+}
+
+/* Estilos de la caja principal del Formulario */
+.formulario-contacto {
+    background-color: #eb6363;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    width: 100%;
+  max-width: 500px;
+  min-width: 500px; /* Limita el ancho máximo en pantallas grandes */
+}
+
+/* Estilos de cada grupo de campo (label + input/textarea) */
+.grupo-campo {
+    margin-bottom: 20px;
+}
+
+/* Estilos de las etiquetas (label) */
+.formulario-contacto label {
+    display: block; /* Ocupa todo el ancho */
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #110505;
+    font-size: 14px;
+}
+
+/* Estilos de los campos de entrada (input y textarea) */
+.formulario-contacto input[type="text"],
+.formulario-contacto input[type="email"],
+.formulario-contacto textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box; /* Asegura que el padding no aumente el ancho total */
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+/* Efecto al enfocar los campos */
+.formulario-contacto input:focus,
+.formulario-contacto textarea:focus {
+    border-color: #007bff; /* Borde azul al hacer clic */
+    outline: none;
+}
+
+/* Estilos del Botón de Envío */
+.boton-enviar {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff; /* Azul primario */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+/* Efecto al pasar el ratón sobre el botón */
+.boton-enviar:hover {
+    background-color: #0056b3; /* Azul más oscuro */
+}

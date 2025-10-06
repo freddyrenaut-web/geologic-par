@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actividad: Sitio Geologicos importantes de paraguay (Videos, Audios, Mapas, Imágenes)</title>
+  <link rel="icon" type="image/png" href="imagenes/active-volcano-logo-template-stock-illustration-volcanoes-stock-clip-art-image-icon-logo-graphic-template-vector.jpg" sizes="32x32">
+  <meta name="description" content="Actividad didáctica paso a paso con solución en un solo archivo HTML/CSS/JS. Incluye menú, galería de videos, galería de audios, mapas y galería de imágenes con modal y filtros." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- =============================================
+       ACTIVIDAD DE APRENDIZAJE (paso a paso)
+       =============================================
+       Instrucciones para el alumno (sección colapsable). La solución completa
+       está en ESTE MISMO ARCHIVO más abajo (HTML + CSS + JS). 
+  -->
+  <header>
+    <nav class="container nav" aria-label="Navegación principal">
+      <a href="#inicio" class="brand" aria-label="Ir a inicio">
+        <span class="dot" aria-hidden="true"></span>
+        Sitio donde veras cosas que en Paraguay parecia dificil de creer respeto a los fenomenos Geologicos
+      </a>
+      <button id="burger" class="burger" aria-controls="menu" aria-expanded="false">☰ Menú</button>
+      <ul id="menu" role="menubar">
+         <li role="none"><a role="menuitem" class="active" href="#inicio">Acerca de este Proyecto</a></li>
+        <li role="none"><a role="menuitem" class="active" href="#video">Videos</a></li>
+        <li role="none"><a role="menuitem" href="#mapas">Mapas</a></li>
+        <li role="none"><a role="menuitem" href="#imagenes">Imágenes</a></li>
+        <li role="none"><a role="menuitem" href="#Sobre Mi">Sobre Mi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="inicio" class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="pill">Proyecto Geologico del Paraguay</span>
+        <h1> Diseñado para que el Paraguayo conozca nuestra prehistoria y eventos antes de la llegada del hombre a nuestro pais</h1>
+        <p class="muted">Objetivo: Saber si en Paraguay hubo Dinosaurios, hubo volcanes en que tiempo cuales son algunos de los volcanes descubiertos, si habia un mar en Paraguay cual es la razon de decir si hubo Mar en Paraguay, Hay Fosiles,que se encontro, lugares geologicos que pueden ser de actividad turistica.</p>
+        <div class="spacer"></div>
+        <a class="cta" href="#actividad">Ver pasos de la actividad</a>
+      </div>
+      <div class="card">
+        <details open>
+          <summary><strong>¿Qué contiene este proyecto de interes academico y de informacion?</strong></summary>
+          <ul>
+            <li>Videos referentes a nuestro temas de interes <em>Geologia del Paraguay</em> con estado activo y <span class="kbd">hamburguesa</span> en móvil.</li>
+            <li>Galería de <strong>videos</strong> Mencionando nuestros temas de interes referente a la existencia de volcanes en paraguay Los Paraisos Perdidos y la extencia de Petroleo en Nuestro Pais</li>
+            <li>Sección de <strong>mapas</strong> con un buscador que actualiza la Ubicacion de los Lugares mas mencionados en las imagenes <em>embed</em>.</li>
+            <li>Galería de <strong>imágenes</strong> con <em>modal</em> (lightbox) y filtros por categoría.</li>
+          </ul>
+      
+        </details>
+      </div>
+    </section>
+    <!-- GALERÍA DE VIDEOS -->
+     <h2>🎬 Galería de videos</h2>
+    <section id="video" class="section"></section>
+    <P> Explicacion de la Existencia de actividad volcanica en Paraguay</P>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/AYVT8NatoEM?si=S-w4XSpNqww9Y5ek" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  
+     <h2>🎬 Existencia de petroleo y en que etapa estamos explicado por funcionarios del Ministerio de Minas y Energias </h2>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/9bKPCp1R2tE?si=pZD0Kiu2y5oha_ar" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      
+
+    <!-- MAPAS -->
+    <section id="mapas" class="section">
+      <h2>🗺️ Mapas</h2>
+      <div class="map-wrap">
+        <div class="map-inputs">
+          <input id="place" class="input" placeholder="Ej.: Asunción, Paraguay" value="Asunción, Paraguay" aria-label="Buscar lugar" />
+        </div>
+        <iframe id="mapFrame" class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+          src="https://www.google.com/maps?q=Asunción, Paraguay&output=embed"></iframe>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE IMÁGENES -->
+    <section id="imagenes" class="section">
+      <h2>🖼️ Galería de imágenes de nuestro tema en Especifico</h2>
+    
+
+      <div class="filters" role="toolbar" aria-label="Hallazgos">
+        <button class="btn active" data-filter="todos">Todos</button>
+        <button class="btn" data-filter="naturaleza">Naturaleza</button>
+        <button class="btn" data-filter="ciudad">Ciudad</button>
+      </div>
+
+      <div id="imageGrid"  class="contenedor-zoom">
+        <!-- Nota: usando picsum.photos con IDs fijos -->
+         <p>  fosiles en Paraguay</p>
+        <img src=".//imagenes/fosiles en paraguay.PNG" alt="Hallazgos de fosiles y su antiguedad demostrado en esta tabla" width="700" height="700">
+        <p>  Prospecciones realizados en nuestro Pais</p>
+        <img src=".//imagenes/hidrocarburo.PNG" alt="Hallazgos y prospeciones en Paraguay" width="700" height="700">
+        <p>  Ingreso del Mar en nuestro pais </p>
+        <img src=".//imagenes/mar chaqueño 2.png" alt="Hallazgos y prospeciones en Paraguay" width="700" height="700">
+        <p>  Mapa en donde se realizo las propecciones en Paraguay</p>
+        <img src=".//imagenes/Captura.PNG" alt="Hallazgos y prospeciones en Paraguay" width="700" height="700">
+        
+      </div>
+
+      <!-- Modal / Lightbox -->
+      <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="lightbox-inner">
+          <div class="top">
+            <span id="lbCaption" class="muted">Imagen</span>
+            <button id="lbClose" class="icon-btn" aria-label="Cerrar (Esc)">✕</button>
+          </div>
+          <img id="lbImg" alt="Vista ampliada" />
+        </div>
+      </div>
+    </section>
+<section id="Sobre Mi" class="container"></main>
+        
+      
+   <form>
+  <h2>Sección: Sobre Mí</h2>
+  <div class="cuadro-parrafo">
+  <label for="biografia">Descripción Personal:</label><br>
+  <p>Soy el Alumno: Freddy Renaut</p>
+  <p>Edad: 24 años</p>
+  <p>Carrera: Tic Tecnologia de la informacion y Comunicacion</p>
+  <p> Tema: Sitio Geologicos para saber mas sobre los fenomenos geologicos que ocurre en nuestro pais, ademas del aprovechamiento de estos recursos para generar progreso de manera sustentable a nuestro Pais </p>
+  <p><input type="submit" value="Guardar"></p>
+  </div>
+</form>
+            <div class="perfil-enlaces">
+                <a href="/portafolio.html" class="boton-perfil">Ver Portafolio</a>
+                <a href="#contacto" class="boton-perfil">Contáctame</a>
+            </div>
+        </div>
+        
+    </div>
+    
+</section>
+
+
+<!-- formulario -->
+    <div class="formulario-contenedor">
+    <form class="formulario-contacto" action="URL_DEL_PROCESADOR_DE_DATOS" method="POST">
+        
+        <h2>Contáctanos</h2>
+        
+        <div class="grupo-campo">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+        
+        <div class="grupo-campo">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="grupo-campo">
+            <label for="mensaje">Mensaje:</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+        </div>
+        
+        <button type="submit" class="boton-enviar">
+            Enviar Mensaje
+        </button>
+        
+    </form>
+</div>
+
+    <!-- ACTIVIDAD DIDÁCTICA (PASO A PASO) -->
+    
+  </main>
+
+
+
+  <script src="js/app.js"></script>
+</body>
+</html>
